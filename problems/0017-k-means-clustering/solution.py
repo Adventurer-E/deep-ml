@@ -35,5 +35,8 @@ def k_means_clustering(points: list[tuple[float, ...]], k: int, initial_centroid
             centroids.append(
                 tuple(np.mean(np.array(cluster), axis=0))
             )
-    final_centroids = centroids
+    final_centroids = [
+        tuple(float(v) for v in centroid) 
+        for centroid in centroids
+    ]
     return final_centroids
